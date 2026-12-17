@@ -1,16 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Portfolio</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      line-height: 1.6;
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 0; }
+    .tagline { color: #8b949e; margin-top: 8px; }
+    h2 {
+      margin-top: 48px;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 8px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+  </style>
 </head>
 <body>
   <h1>Hi, I'm Hajra</h1>
-  <p>BSCS student learning to build things.</p>
+  <p class="tagline">BSCS student learning to build things.</p>
 
   <h2>Projects</h2>
-  <p>Coming soon.</p>
+  <div class="card">
+    <strong>Project coming soon</strong>
+    <p>My first real project is in progress.</p>
+  </div>
 
   <h2>Contact</h2>
-  <p>GitHub: github.com/codeh4jra</p>
+  <p><a href="https://github.com/codeh4jra">GitHub</a></p>
 </body>
 </html>
