@@ -1,61 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Portfolio</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 60px 20px;
-      line-height: 1.6;
-    }
-    h1 { font-size: 2.5rem; margin-bottom: 0; }
-    .tagline { color: #8b949e; margin-top: 8px; }
-    h2 {
-      margin-top: 48px;
-      border-bottom: 1px solid #30363d;
-      padding-bottom: 8px;
-    }
-    a { color: #58a6ff; text-decoration: none; }
-    a:hover { text-decoration: underline; }    @keyframes popUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    h1, .tagline, h2, .card, p {
-      opacity: 0;
-      animation: popUp 0.7s ease forwards;
-    }
-    h1 { animation-delay: 0.1s; }
-    .tagline { animation-delay: 0.3s; }
-    h2 { animation-delay: 0.5s; }
-    .card { animation-delay: 0.7s; }
-    p { animation-delay: 0.5s; }
-    .tagline { animation-delay: 0.3s; }
-    .card {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      padding: 16px;
-      margin-top: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>codeh4jra | Portfolio</title>
+<style>
+:root{--bg:#f6f1ea;--side:#1f1b18;--sidetext:#f6f1ea;--card:#fffdf9;--border:#e3d9cc;--text:#2a2420;--muted:#7a6e63;--accent:#e8553d;--accent-soft:#fde4de;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120f;--side:#0d0b09;--sidetext:#f2ebe2;--card:#1e1a16;--border:#332c25;--text:#f2ebe2;--muted:#a1958a;--accent:#ff7a5c;--accent-soft:#3a211b}}
+:root[data-theme="dark"]{--bg:#15120f;--side:#0d0b09;--sidetext:#f2ebe2;--card:#1e1a16;--border:#332c25;--text:#f2ebe2;--muted:#a1958a;--accent:#ff7a5c;--accent-soft:#3a211b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;min-height:100vh;display:flex}
+aside{width:300px;flex-shrink:0;background:var(--side);color:var(--sidetext);padding:48px 32px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.av{width:72px;height:72px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 1.6rem Georgia,serif;margin-bottom:20px}
+aside h1{font:700 1.9rem/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px}
+aside .role{color:#b8ab9d;font-size:.92rem;margin:0 0 36px}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{all:unset;cursor:pointer;padding:11px 14px;border-radius:10px;font-size:.98rem;color:#cfc3b6;display:flex;justify-content:space-between;transition:.2s}
+nav button::after{content:"→";opacity:0;transform:translateX(-6px);transition:.2s}
+nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+nav button:hover::after{opacity:1;transform:none}
+nav button.on{background:var(--accent);color:#fff}
+nav button.on::after{opacity:1;transform:none}
+.foot{margin-top:auto;font-size:.8rem;color:#8d8176}
+#theme{all:unset;cursor:pointer;border:1px solid #4a4038;border-radius:99px;padding:4px 14px;font-size:.8rem;color:#cfc3b6;margin-top:10px;display:inline-block}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+aside{z-index:2}
+main{flex:1;padding:64px 56px;max-width:880px;position:relative;z-index:1}
+.panel{display:none}
+.panel.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+h2{font:700 2.4rem/1.15 Georgia,serif;margin:8px 0 22px}
+.lead{font-size:1.15rem;max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.card h3{margin:0 0 8px;font:700 1.2rem Georgia,serif}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 13px;font-size:.83rem;font-weight:600}
+.chip.o{background:none;border:1px dashed var(--border);color:var(--muted)}
+.sk{margin-top:14px;font-size:.92rem}
+.sk div{display:flex;justify-content:space-between}
+.sk em{color:var(--muted);font-style:normal;font-size:.8rem}
+.bar{height:7px;background:var(--border);border-radius:9px;margin-top:6px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--accent);border-radius:9px}
+.panel.on .bar b{width:var(--w);transition:width 1s ease .2s}
+.facts{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.facts div{font-size:.85rem;color:var(--muted)}
+.facts strong{display:block;font:700 1.6rem Georgia,serif;color:var(--text)}
+a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:.92rem}
+a.link{color:var(--accent);font-weight:600;text-decoration:none;font-size:.92rem}
+a.link:hover{text-decoration:underline}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border:0}
+.row span{color:var(--muted);width:90px;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.panel.on{animation:none}.bar b{transition:none!important}}
+@media (max-width:780px){
+  body{flex-direction:column}
+  aside{width:100%;height:auto;position:static;padding:28px 22px 18px}
+  .av{width:56px;height:56px;font-size:1.3rem}
+  aside .role{margin-bottom:18px}
+  nav{flex-direction:row;flex-wrap:wrap}
+  nav button::after{display:none}
+  .foot{display:none}
+  main{padding:34px 22px 60px}
+  h2{font-size:1.9rem}
+}
+</style>
 </head>
 <body>
-  <h1>Hi, I'm Hajra</h1>
-  <p class="tagline">BSCS student learning to build things.</p>
+<canvas id="bg" aria-hidden="true"></canvas>
+<aside>
+  <div class="av">C</div>
+  <h1>[Your Name]</h1>
+  <p class="role">CS student · aspiring developer</p>
+  <nav id="menu">
+    <button data-v="about">About</button>
+    <button data-v="skills">Skills</button>
+    <button data-v="projects">Projects</button>
+    <button data-v="contact">Contact</button>
+  </nav>
+  <div class="foot">@codeh4jra<br><button id="theme">Light / Dark</button></div>
+</aside>
 
-  <h2>Projects</h2>
-  <div class="card">
-    <strong>Project coming soon</strong>
-    <p>My first real project is in progress.</p>
-  </div>
+<main>
+  <section class="panel" id="about">
+    <div class="eyebrow">About me</div>
+    <h2>Building skills, one project at a time.</h2>
+    <p class="lead">I’m a 4th-semester BSCS student who realised I needed real skills beyond grades. So I started building: GitHub, a live portfolio, and projects I can actually show.</p>
+    <p style="color:var(--muted);max-width:60ch">My background is a mix of programming, networking and design. I write C++, simulate networks in Cisco Packet Tracer, edit in Photoshop, and I’m learning AI/ML.</p>
+    <p style="color:var(--muted);max-width:60ch">I’m interested in game development / cybersecurity / AI]. I’m looking for internships and hands-on projects where I can learn from experienced people and contribute.</p>
+    <div class="facts">
+      <div><strong>4th</strong>semester</div>
+      <div><strong>2</strong>projects started</div>
+      <div><strong>100%</strong>locked in</div>
+    </div>
+    <h3 style="margin:40px 0 14px;font:700 1.4rem Georgia,serif">Education</h3>
+    <div class="card">
+      <h3>Bachelor of Science in Computer Science (BSCS)</h3>
+      <p>Mehran University of Engineering and Technology · 2025 – 29</p>
+      <p>Currently in 4th semester · CGPA: 3.78</p>
+      <div class="chips"><span class="chip">Information Security</span><span class="chip">Web Technology</span><span class="chip">Computer Networks</span></div>
+    </div>
+  </section>
 
-  <h2>Contact</h2>
-  <p><a href="https://github.com/codeh4jra">GitHub</a></p>
-</body>
-</html>
+  <section class="panel" id="skills">
+    <div class="eyebrow">Skills</div>
+    <h2>What I work with.</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Using now</h3>
+        <div class="sk"><div>Git &amp; GitHub<em>learning</em></div><div class="bar" style="--w:45%"><b></b></div></div>
+        <div class="sk"><div>HTML &amp; CSS<em>comfortable</em></div><div class="bar" style="--w:60%"><b></b></div></div>
+        <div class="sk"><div>C++<em>comfortable</em></div><div class="bar" style="--w:55%"><b></b></div></div>
+        <div class="sk"><div>Adobe Photoshop<em>comfortable</em></div><div class="bar" style="--w:60%"><b></b></div></div>
+        <div class="sk"><div>Cisco Packet Tracer<em>comfortable</em></div><div class="bar" style="--w:60%"><b></b></div></div>
+        <div class="sk"><div>SQL<em>learning</em></div><div class="bar" style="--w:25%"><b></b></div></div>
+      </div>
+      <div class="card">
+        <h3>Next up</h3>
+        <p>What I’m learning next.</p>
+        <div class="chips"><span class="chip o">Python</span><span class="chip o">React</span><span class="chip o">ML</span><span class="chip o">OS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="projects">
+    <div class="eyebrow">Projects</div>
+    <h2>Things I’ve built.</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>This Portfolio</h3>
+        <p>A split-layout portfolio with click-to-open sections and a light/dark theme, hosted on GitHub Pages.</p>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div><br>
+        <a class="link" href="https://github.com/codeh4jra/portfolio">View code →</a>
+      </div>
+      <div class="card">
+        <h3>Password Lab</h3>
+        <p>Info Security project. Checks how strong a password is, estimates crack times for different attackers, and generates secure passwords using the browser’s crypto API. Runs fully in the browser.</p>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Web Crypto</span></div><br>
+        <a class="link" href="https://passwordlabs004.netlify.app/">Live demo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="contact">
+    <div class="eyebrow">Contact</div>
+    <h2>Let’s talk.</h2>
+    <p class="lead">Open to internships, collaborations and feedback.</p>
+    <div class="card" style="margin:22px 0">
+      <div class="row"><span>GitHub</span><a class="link" href="https://github.com/codeh4jra">github.com/codeh4jra</a></div>
+      <div class="row"><span>Email</span>
