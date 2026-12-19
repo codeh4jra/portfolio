@@ -4,126 +4,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>codeh4jra | Portfolio</title>
+<meta name="claude:search" content="A personal portfolio for a computer science student with a split layout: a slim top bar with name and menu tabs, and a content area that opens on a big-type Home page and switches between About (tap-through story cards), Skills, Projects and Contact when clicked. Modern techy look set in the Space Grotesk typeface, a dark navy blue theme with a light blue accent and a full-page 3D circuit-board floor background of glowing blue traces and pads that scroll toward the viewer from a glowing horizon, with traces that light up and a view that shifts with the cursor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1ea;--side:#1f1b18;--sidetext:#f6f1ea;--card:#fffdf9;--border:#e3d9cc;--text:#2a2420;--muted:#7a6e63;--accent:#e8553d;--accent-soft:#fde4de;
+:root{--bg:#070d22;--side:#070d22;--sidetext:#e6ecff;--card:#0d1633;--border:#1c2a58;--text:#e6ecff;--muted:#8c9bc4;--accent:#5aa9ff;--accent-soft:#12254d;--on:#04101f;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120f;--side:#0d0b09;--sidetext:#f2ebe2;--card:#1e1a16;--border:#332c25;--text:#f2ebe2;--muted:#a1958a;--accent:#ff7a5c;--accent-soft:#3a211b}}
-:root[data-theme="dark"]{--bg:#15120f;--side:#0d0b09;--sidetext:#f2ebe2;--card:#1e1a16;--border:#332c25;--text:#f2ebe2;--muted:#a1958a;--accent:#ff7a5c;--accent-soft:#3a211b}
+
+:root[data-theme="light"]{--bg:#f3f5f8;--side:#f3f5f8;--sidetext:#14171c;--card:#ffffff;--border:#dde2ea;--text:#14171c;--muted:#5d6675;--accent:#1f6feb;--accent-soft:#e3eefd;--on:#fff}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;min-height:100vh;display:flex}
-aside{width:300px;flex-shrink:0;background:var(--side);color:var(--sidetext);padding:48px 32px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.av{width:72px;height:72px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 1.6rem Georgia,serif;margin-bottom:20px}
-aside h1{font:700 1.9rem/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px}
-aside .role{color:#b8ab9d;font-size:.92rem;margin:0 0 36px}
-nav{display:flex;flex-direction:column;gap:6px}
-nav button{all:unset;cursor:pointer;padding:11px 14px;border-radius:10px;font-size:.98rem;color:#cfc3b6;display:flex;justify-content:space-between;transition:.2s}
-nav button::after{content:"→";opacity:0;transform:translateX(-6px);transition:.2s}
-nav button:hover{background:rgba(255,255,255,.07);color:#fff}
-nav button:hover::after{opacity:1;transform:none}
-nav button.on{background:var(--accent);color:#fff}
-nav button.on::after{opacity:1;transform:none}
-.foot{margin-top:auto;font-size:.8rem;color:#8d8176}
-#theme{all:unset;cursor:pointer;border:1px solid #4a4038;border-radius:99px;padding:4px 14px;font-size:.8rem;color:#cfc3b6;margin-top:10px;display:inline-block}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+aside{position:sticky;top:0;z-index:2;width:100%;display:flex;align-items:center;gap:14px;padding:12px 32px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px);color:var(--text);border-bottom:1px solid var(--border)}
+.av{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font:700 1rem "Space Grotesk",system-ui,sans-serif}
+aside h1{font:700 1rem/1.2 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+aside .role{color:var(--muted);font-size:.85rem;margin:0}
+nav{display:flex;gap:4px;margin-left:10px}
+nav button{all:unset;cursor:pointer;padding:8px 16px;border-radius:99px;font-size:.92rem;color:var(--muted);transition:.2s}
+nav button:hover{background:rgba(128,128,128,.14);color:var(--text)}
+nav button.on{background:var(--accent);color:var(--on)}
+.foot{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:.8rem;color:var(--muted)}
+#theme{all:unset;cursor:pointer;border:1px solid var(--border);border-radius:99px;padding:4px 14px;font-size:.8rem;color:var(--muted);display:inline-block}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-aside{z-index:2}
-main{flex:1;padding:64px 56px;max-width:880px;position:relative;z-index:1}
+main{flex:1;width:100%;padding:90px 32px 80px;max-width:940px;margin:0 auto;position:relative;z-index:1}
 .panel{display:none}
 .panel.on{display:block;animation:in .5s ease}
 @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-h2{font:700 2.4rem/1.15 Georgia,serif;margin:8px 0 22px}
-.lead{font-size:1.15rem;max-width:56ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+h2{font:700 1.6rem/1.2 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;margin:8px 0 18px}
+.lead{font-size:1rem;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px}
+.skgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 32px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
-.card h3{margin:0 0 8px;font:700 1.2rem Georgia,serif}
+.card h3{margin:0 0 8px;font:700 1.05rem "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 .card p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 13px;font-size:.83rem;font-weight:600}
 .chip.o{background:none;border:1px dashed var(--border);color:var(--muted)}
 .sk{margin-top:14px;font-size:.92rem}
 .sk div{display:flex;justify-content:space-between}
-.sk em{color:var(--muted);font-style:normal;font-size:.8rem}
+.sk em{color:var(--muted);font-style:normal;font-size:.8rem;text-transform:capitalize}
 .bar{height:7px;background:var(--border);border-radius:9px;margin-top:6px;overflow:hidden}
-.bar b{display:block;height:100%;width:0;background:var(--accent);border-radius:9px}
-.panel.on .bar b{width:var(--w);transition:width 1s ease .2s}
+.bar b{display:block;position:relative;overflow:hidden;height:100%;width:0;background:var(--accent);border-radius:9px;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent)}
+.bar b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);animation:shine 2.2s ease-in-out infinite}
+.bar b.ln{background:repeating-linear-gradient(45deg,var(--accent) 0 8px,color-mix(in srgb,var(--accent) 55%,transparent) 8px 16px);background-size:23px 23px;animation:stripes .9s linear infinite}
+.bar b.ln::after{animation-duration:3s}
+@keyframes shine{to{transform:translateX(100%)}}
+@keyframes stripes{to{background-position:23px 0}}
 .facts{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
 .facts div{font-size:.85rem;color:var(--muted)}
-.facts strong{display:block;font:700 1.6rem Georgia,serif;color:var(--text)}
-a.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:.92rem}
+.facts strong{display:block;font:700 1.3rem "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+a.btn{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:.92rem}
 a.link{color:var(--accent);font-weight:600;text-decoration:none;font-size:.92rem}
 a.link:hover{text-decoration:underline}
 .row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
 .row:last-child{border:0}
 .row span{color:var(--muted);width:90px;font-size:.85rem}
-@media (prefers-reduced-motion:reduce){.panel.on{animation:none}.bar b{transition:none!important}}
+main:has(#home.on){max-width:1300px}
+.hero{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100vh - 200px);gap:40px}
+.big{display:flex;justify-content:space-between;font:800 clamp(3.2rem,17vw,12rem)/1 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:4vh;letter-spacing:.02em}
+.big span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.09s)}
+.big .ol{color:transparent;-webkit-text-stroke:2px var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.tag{font:600 clamp(1.3rem,2.6vw,2rem)/1.25 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+.blurb{max-width:330px}
+.blurb p{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+a.pill{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:6px 22px 6px 6px}
+a.pill i{width:32px;height:32px;border-radius:50%;background:var(--on);color:var(--accent);display:grid;place-items:center;font-style:normal}
+.photo{width:clamp(150px,21vw,270px);aspect-ratio:1;border-radius:50%;object-fit:cover;align-self:center;margin:-4.5rem 0 0;position:relative;z-index:2;box-shadow:0 0 0 2px var(--accent),0 0 70px color-mix(in srgb,var(--accent) 35%,transparent);animation:pop .9s .6s both}
+.photo.empty{display:grid;place-items:center;text-align:center;border:2px dashed var(--accent);box-shadow:0 0 70px color-mix(in srgb,var(--accent) 30%,transparent);background:var(--accent-soft);color:var(--accent);font-size:.85rem;font-weight:600;line-height:1.4}
+.photo.empty b{display:block;font-size:2rem;font-weight:300}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.hl{color:var(--accent)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.story{max-width:620px;min-height:520px;margin:14px auto 0;border:1px solid var(--border);border-radius:26px;background:linear-gradient(160deg,var(--accent-soft),var(--card) 62%);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);user-select:none}
+.bars{display:flex;gap:6px;padding:18px 22px 0}
+.bars i{flex:1;height:3px;border-radius:9px;background:var(--border);transition:background .3s}
+.bars i.on{background:var(--accent)}
+.slides{flex:1;display:flex}
+.slide{display:none;flex:1;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:30px 36px}
+.slide.on{display:flex;animation:up .45s ease}
+.slide .k{color:var(--accent);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.slide h3{margin:0;font:800 clamp(2rem,6vw,3.1rem)/1.08 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+.slide p{margin:0;color:var(--muted);font-size:1.05rem;max-width:42ch}
+.ctl{display:flex;justify-content:space-between;align-items:center;padding:0 22px 20px}
+.cb{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;color:var(--text);font-size:1.3rem;transition:.2s}
+.cb:hover{border-color:var(--accent);color:var(--accent)}
+.count{color:var(--muted);font-size:.8rem}
+.edu{max-width:620px;margin:22px auto 0}
+.edu-h{max-width:620px;margin:40px auto 0}
+.edu-h+.edu,.edu+.edu{margin-top:12px}
+.lab{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+a.pill.ghost{background:transparent;color:var(--text);border:1px solid var(--border);transition:border-color .2s}
+a.pill.ghost i{background:var(--accent);color:var(--on)}
+a.pill.ghost:hover{border-color:var(--accent)}
+.socials{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+a.soc{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
+a.soc .ic{width:84px;height:84px;border-radius:24px;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;color:var(--text);transition:transform .25s,border-color .25s,color .25s,box-shadow .25s}
+a.soc svg{width:32px;height:32px;fill:currentColor}
+a.soc:hover{color:var(--text)}
+a.soc:hover .ic{transform:translateY(-6px);border-color:var(--accent);color:var(--accent);box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 30%,transparent)}
+.panel.on .soc{animation:up .5s ease backwards}
+.panel.on .soc:nth-child(2){animation-delay:.08s}.panel.on .soc:nth-child(3){animation-delay:.16s}.panel.on .soc:nth-child(4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.panel.on,.big span,.photo,.slide.on,.panel.on .soc{animation:none}.bar b,.bar b::after{animation:none!important}}
 @media (max-width:780px){
-  body{flex-direction:column}
-  aside{width:100%;height:auto;position:static;padding:28px 22px 18px}
-  .av{width:56px;height:56px;font-size:1.3rem}
-  aside .role{margin-bottom:18px}
-  nav{flex-direction:row;flex-wrap:wrap}
-  nav button::after{display:none}
-  .foot{display:none}
-  main{padding:34px 22px 60px}
-  h2{font-size:1.9rem}
+  aside{flex-wrap:wrap;position:static;padding:14px 18px;gap:10px 14px}
+  nav{order:3;width:100%;margin-left:0;overflow-x:auto}
+  main{padding:50px 18px 60px}
+  h2{font-size:1.4rem}
 }
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <aside>
-  <div class="av">C</div>
-  <h1>Hajra</h1>
-  <p class="role">CS student · Aspiring Developer</p>
+  <div class="av">H</div>
+  <div class="who"><p class="role">CS student · aspiring developer</p></div>
   <nav id="menu">
+    <button data-v="home">Home</button>
     <button data-v="about">About</button>
     <button data-v="skills">Skills</button>
     <button data-v="projects">Projects</button>
     <button data-v="contact">Contact</button>
   </nav>
-  <div class="foot">@codeh4jra<br><button id="theme">Light / Dark</button></div>
+  <div class="foot">@codeh4jra <button id="theme">Light / Dark</button></div>
 </aside>
 
 <main>
+  <section class="panel" id="home">
+    <div class="hero">
+      <div class="big" aria-label="Hajra"><span style="--i:0">H</span><span style="--i:1">A</span><span class="ol" style="--i:2">J</span><span style="--i:3">R</span><span style="--i:4">A</span></div>
+      <div class="photo empty"><div><b>+</b>Your photo<br>goes here</div></div>
+      <div class="hero-foot">
+        <h2 class="tag">Building projects<br>that solve<br>real problems.</h2>
+        <div class="blurb">
+          <p>CS student building web and security projects. Open to internships.</p>
+          <div class="btnrow"><a class="btn pill" href="#projects"><i>→</i>See my work</a><a class="btn pill ghost" href="cv.pdf" download="Hajra-CV.pdf"><i>↓</i>Download CV</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="about">
     <div class="eyebrow">About me</div>
-    <h2>Building skills, one project at a time.</h2>
-    <p class="lead">I’m a 4th-semester BSCS student who realised I needed real skills beyond grades. So I started building: GitHub, a live portfolio, and projects I can actually show.</p>
-    <p style="color:var(--muted);max-width:60ch">My background is a mix of programming, networking and design. I write C++, simulate networks in Cisco Packet Tracer, edit in Photoshop, and I’m learning AI/ML.</p>
-    <p style="color:var(--muted);max-width:60ch">I’m interested in game development / cybersecurity / AI]. I’m looking for internships and hands-on projects where I can learn from experienced people and contribute.</p>
-    <div class="facts">
-      <div><strong>4th</strong>semester</div>
-      <div><strong>2</strong>projects started</div>
-      <div><strong>100%</strong>locked in</div>
+    <div class="story" id="story">
+      <div class="bars"><i></i><i></i><i></i><i></i></div>
+      <div class="slides">
+        <div class="slide">
+          <div class="k">01 · Hello</div>
+          <h3>Hey, I’m <span class="hl">Hajra.</span></h3>
+          <p>A 4th-semester BSCS student who builds things.</p>
+        </div>
+        <div class="slide">
+          <div class="k">02 · The story</div>
+          <h3>I had the grades.<br>Now I’m building <span class="hl">the skills.</span></h3>
+          <p>GitHub, a live portfolio, real projects.</p>
+        </div>
+        <div class="slide">
+          <div class="k">03 · Toolbox</div>
+          <h3>What I <span class="hl">work with</span></h3>
+          <div class="chips"><span class="chip">C++</span><span class="chip">Cisco Packet Tracer</span><span class="chip">Photoshop</span><span class="chip">HTML &amp; CSS</span><span class="chip o">SQL · learning</span></div>
+        </div>
+        <div class="slide">
+          <div class="k">04 · Next</div>
+          <h3>Let’s <span class="hl">build</span> something.</h3>
+          <div class="chips"><span class="chip">Internships</span><span class="chip">Collabs</span><span class="chip">Feedback</span></div>
+          <p>Into [web / security / AI].</p>
+          <a class="link" href="#contact">Say hi →</a>
+        </div>
+      </div>
+      <div class="ctl">
+        <button class="cb" id="sprev" aria-label="Previous">‹</button>
+        <span class="count" id="scount">1 / 4</span>
+        <button class="cb" id="snext" aria-label="Next">›</button>
+      </div>
     </div>
-    <h3 style="margin:40px 0 14px;font:700 1.4rem Georgia,serif">Education</h3>
-    <div class="card">
+
+    <div class="eyebrow edu-h">Education</div>
+    <div class="card edu">
+      <div class="lab">Bachelor’s · Current</div>
       <h3>Bachelor of Science in Computer Science (BSCS)</h3>
-      <p>Mehran University of Engineering and Technology · 2025 – 29</p>
-      <p>Currently in 4th semester · CGPA: 3.78</p>
-      <div class="chips"><span class="chip">Information Security</span><span class="chip">Web Technology</span><span class="chip">Computer Networks</span></div>
+      <p>[University Name] · [Start year] – [Expected graduation year]</p>
+      <p>Currently in 4th semester · CGPA: [X.XX]</p>
+      <div class="chips"><span class="chip">Information Security</span><span class="chip">[Course]</span><span class="chip">[Course]</span></div>
+    </div>
+
+    <div class="card edu">
+      <div class="lab">Intermediate · Completed</div>
+      <h3>Intermediate in [Pre-Engineering / ICS / FSc]</h3>
+      <p>[College Name] · [Start year] – [End year]</p>
+      <p>Result: [XX% / Grade]</p>
+      <div class="chips"><span class="chip">[Subject]</span><span class="chip">[Subject]</span><span class="chip">[Subject]</span></div>
     </div>
   </section>
 
   <section class="panel" id="skills">
     <div class="eyebrow">Skills</div>
     <h2>What I work with.</h2>
-    <div class="grid">
+    <div class="stack">
       <div class="card">
-        <h3>Using now</h3>
-        <div class="sk"><div>Git &amp; GitHub<em>learning</em></div><div class="bar" style="--w:45%"><b></b></div></div>
-        <div class="sk"><div>HTML &amp; CSS<em>comfortable</em></div><div class="bar" style="--w:60%"><b></b></div></div>
-        <div class="sk"><div>C++<em>comfortable</em></div><div class="bar" style="--w:55%"><b></b></div></div>
-        <div class="sk"><div>Adobe Photoshop<em>comfortable</em></div><div class="bar" style="--w:60%"><b></b></div></div>
-        <div class="sk"><div>Cisco Packet Tracer<em>comfortable</em></div><div class="bar" style="--w:60%"><b></b></div></div>
-        <div class="sk"><div>SQL<em>learning</em></div><div class="bar" style="--w:25%"><b></b></div></div>
+        <h3>Programming languages</h3>
+        <div class="skgrid">
+          <div class="sk" data-v="60"><div>C++<em>comfortable</em></div><div class="bar"><b></b></div></div>
+          <div class="sk" data-v="60"><div>HTML &amp; CSS<em>comfortable</em></div><div class="bar"><b></b></div></div>
+          <div class="sk" data-v="30"><div>Java<em>learning</em></div><div class="bar"><b class="ln"></b></div></div>
+          <div class="sk" data-v="30"><div>Python<em>learning</em></div><div class="bar"><b class="ln"></b></div></div>
+          <div class="sk" data-v="30"><div>SQL<em>learning</em></div><div class="bar"><b class="ln"></b></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Software &amp; tools</h3>
+        <div class="skgrid">
+          <div class="sk" data-v="85"><div>Canva<em>proficient</em></div><div class="bar"><b></b></div></div>
+          <div class="sk" data-v="60"><div>Adobe Photoshop<em>comfortable</em></div><div class="bar"><b></b></div></div>
+          <div class="sk" data-v="60"><div>Cisco Packet Tracer<em>comfortable</em></div><div class="bar"><b></b></div></div>
+          <div class="sk" data-v="60"><div>Adobe Illustrator<em>comfortable</em></div><div class="bar"><b></b></div></div>
+          <div class="sk" data-v="30"><div>Git &amp; GitHub<em>learning</em></div><div class="bar"><b class="ln"></b></div></div>
+        </div>
       </div>
       <div class="card">
         <h3>Next up</h3>
         <p>What I’m learning next.</p>
-        <div class="chips"><span class="chip o">Python</span><span class="chip o">React</span><span class="chip o">ML</span><span class="chip o">OS</span></div>
+        <div class="chips"><span class="chip o">JavaScript</span><span class="chip o">DSA</span><span class="chip o">React</span><span class="chip o">Linux</span></div>
       </div>
     </div>
   </section>
@@ -150,47 +257,90 @@ a.link:hover{text-decoration:underline}
   <section class="panel" id="contact">
     <div class="eyebrow">Contact</div>
     <h2>Let’s talk.</h2>
-    <p class="lead">Open to internships, collaborations and feedback.</p>
-    <div class="card" style="margin:22px 0">
-      <div class="row"><span>GitHub</span><a class="link" href="https://github.com/codeh4jra">github.com/codeh4jra</a></div>
-            <div class="row"><span>Email</span><a class="link" href="mailto:you@example.com">you@example.com</a></div>
-      <div class="row"><span>LinkedIn</span><a class="link" href="https://linkedin.com/in/your-profile">linkedin.com/in/your-profile</a></div>
+    <p class="lead">Open to internships, collaborations and feedback. Pick whichever is easiest.</p>
+    <div class="socials">
+      <a class="soc" href="https://github.com/codeh4jra" target="_blank" rel="noopener" aria-label="GitHub">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>GitHub
+      </a>
+      <a class="soc" href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>LinkedIn
+      </a>
+      <a class="soc" href="mailto:you@example.com" aria-label="Email">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span>Email
+      </a>
+      <a class="soc" href="cv.pdf" download="Hajra-CV.pdf" aria-label="Download CV">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></span>Download CV
+      </a>
     </div>
-    <a class="btn" href="mailto:you@example.com">Send an email</a>
   </section>
 </main>
 
 <script>
-// live network background (full scale)
+// live 3D circuit-floor background
 (function(){
-  var c=document.getElementById("bg"),x=c.getContext("2d"),W,H,pts=[],mx=-999,my=-999,rgb="232,85,61";
-  var still=matchMedia("(prefers-reduced-motion: reduce)").matches,L=160*160,M=230*230;
+  var c=document.getElementById("bg"),x=c.getContext("2d"),W,H,vx,hy,k,T=0,mx=-999,my=-999,rgb="90,169,255",tr=[];
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches,near=.25,far=10,range=far-near;
+  var DR=[[1,0],[-1,0],[0,1],[0,1],[1,1],[-1,1]];
   function col(){var h=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
     if(/^#[0-9a-f]{6}$/i.test(h))rgb=parseInt(h.slice(1,3),16)+","+parseInt(h.slice(3,5),16)+","+parseInt(h.slice(5,7),16)}
+  function gen(o,z){
+    o.wx=(Math.random()*2-1)*z*(W/2)/k*1.25;
+    var n=2+Math.floor(Math.random()*3),px=0,pz=0,d=Math.floor(Math.random()*DR.length);
+    o.px=[0];o.pz=[0];
+    for(var i=0;i<n;i++){var L=.2+Math.random()*.9;px+=DR[d][0]*L;pz+=DR[d][1]*L;o.px.push(px);o.pz.push(pz);
+      if(Math.random()<.6)d=Math.floor(Math.random()*DR.length)}
+    o.r=.05+Math.random()*.05;o.ph=Math.random()*6.28;o.sp=.001+Math.random()*.002}
   function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-    var n=Math.min(190,Math.floor(W*H/7500));pts=[];
-    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7,r:Math.random()*2+1})}
-  function frame(){
+    vx=W/2;hy=H*.14;k=(H-hy)*near;tr=[];
+    var n=Math.min(900,Math.floor(W*H/1700));
+    for(var i=0;i<n;i++){var o={u:Math.random()};var z=near+o.u*range;gen(o,z);o.pzc=z;tr.push(o)}}
+  function frame(t){
     col();x.clearRect(0,0,W,H);
-    for(var i=0;i<pts.length;i++){var p=pts[i];
-      if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
-      x.fillStyle="rgba("+rgb+",.85)";x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();
-      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
-        if(d<L){x.strokeStyle="rgba("+rgb+","+(.4*(1-d/L)).toFixed(3)+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
-      var ex=p.x-mx,ey=p.y-my,ed=ex*ex+ey*ey;
-      if(ed<M){x.strokeStyle="rgba("+rgb+","+(.75*(1-ed/M)).toFixed(3)+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke();
-        if(!still){p.x+=ex*.001;p.y+=ey*.001}}
+    vx+=((W/2+(mx>-900?(mx-W/2)*.15:0))-vx)*.05;hy+=((H*.14+(my>-900?(my-H/2)*.05:0))-hy)*.05;k=(H-hy)*near;
+    // horizon glow
+    x.save();x.translate(vx,hy);x.scale(1,.28);
+    var g=x.createRadialGradient(0,0,0,0,0,W*.6);g.addColorStop(0,"rgba("+rgb+",.5)");g.addColorStop(.5,"rgba("+rgb+",.12)");g.addColorStop(1,"rgba("+rgb+",0)");
+    x.fillStyle=g;x.fillRect(-W,-W,W*2,W*2);x.restore();
+    if(!still)T+=.006;
+    x.lineCap="round";x.lineJoin="round";
+    for(var i=0;i<tr.length;i++){var o=tr[i];
+      var m=(o.u-T/range)%1;if(m<0)m+=1;var zc=near+m*range;
+      if(zc>o.pzc+range*.5)gen(o,zc);o.pzc=zc;
+      var depth=zc/far,a=Math.min(1,(1-depth)*2)*.7;if(a<=.01)continue;
+      var lit=still?0:Math.pow(Math.max(0,Math.sin(t*o.sp+o.ph)),12);
+      var sc0=k/zc,pts=[],ok=true;
+      for(var j=0;j<o.px.length;j++){var z2=zc+o.pz[j];if(z2<.15){ok=false;break}
+        var s2=k/z2;pts.push([vx+(o.wx+o.px[j])*s2,hy+s2])}
+      if(!ok)continue;
+      var lw=Math.max(.7,sc0*.007);
+      x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(j=1;j<pts.length;j++)x.lineTo(pts[j][0],pts[j][1]);
+      if(lit>.15){x.strokeStyle="rgba("+rgb+","+(lit*.3*a).toFixed(3)+")";x.lineWidth=lw*4;x.stroke()}
+      x.strokeStyle="rgba("+rgb+","+Math.min(1,a*(.55+.9*lit)).toFixed(3)+")";x.lineWidth=lw;x.stroke();
+      var e=pts[pts.length-1],rx=o.r*k/(zc+o.pz[o.pz.length-1]);
+      x.beginPath();x.ellipse(e[0],e[1],Math.max(rx,.8),Math.max(rx*.32,.5),0,0,6.283);x.stroke();
     }
     if(!still)requestAnimationFrame(frame)}
   addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY});
-  addEventListener("resize",function(){size();if(still)frame()});
-  size();frame();
+  addEventListener("resize",function(){size();if(still)frame(0)});
+  size();requestAnimationFrame(frame);
 })();
-var views=["about","skills","projects","contact"];
+var skRaf;
+function runSkills(){
+  var rows=document.querySelectorAll("#skills .sk"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,start=null,dur=1300,gap=130;
+  cancelAnimationFrame(skRaf);
+  function paint(r,p){var v=+r.dataset.v,e=1-Math.pow(1-p,3);r.querySelector(".bar b").style.width=(v*e)+"%"}
+  for(var i=0;i<rows.length;i++)paint(rows[i],reduce?1:0);
+  if(reduce)return;
+  function tick(ts){if(start===null)start=ts;var done=true;
+    for(var i=0;i<rows.length;i++){var p=Math.max(0,Math.min((ts-start-i*gap)/dur,1));paint(rows[i],p);if(p<1)done=false}
+    if(!done)skRaf=requestAnimationFrame(tick)}
+  skRaf=requestAnimationFrame(tick)}
+var views=["home","about","skills","projects","contact"];
 function show(v){
-  if(views.indexOf(v)<0)v="about";
+  if(views.indexOf(v)<0)v="home";
   document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===v)});
   document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  if(v==="skills")runSkills();
 }
 document.querySelectorAll("#menu button").forEach(function(b){
   b.onclick=function(){location.hash=b.dataset.v;show(b.dataset.v);window.scrollTo(0,0)}
@@ -199,9 +349,23 @@ addEventListener("hashchange",function(){show(location.hash.slice(1))});
 show(location.hash.slice(1));
 document.getElementById("theme").onclick=function(){
   var d=document.documentElement,
-  cur=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  cur=d.getAttribute("data-theme")||"dark";
   d.setAttribute("data-theme",cur==="dark"?"light":"dark");
 };
+(function(){
+  var st=document.getElementById("story"),sl=st.querySelectorAll(".slide"),bars=st.querySelectorAll(".bars i"),ct=document.getElementById("scount"),n=0;
+  function go(i){n=(i+sl.length)%sl.length;
+    for(var k=0;k<sl.length;k++){sl[k].classList.toggle("on",k===n);bars[k].classList.toggle("on",k<=n)}
+    ct.textContent=(n+1)+" / "+sl.length}
+  st.addEventListener("click",function(e){if(e.target.closest("a,button"))return;
+    var r=st.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?n-1:n+1)});
+  document.getElementById("sprev").onclick=function(){go(n-1)};
+  document.getElementById("snext").onclick=function(){go(n+1)};
+  for(var k=0;k<bars.length;k++)(function(j){bars[j].onclick=function(e){e.stopPropagation();go(j)}})(k);
+  addEventListener("keydown",function(e){if(!document.getElementById("about").classList.contains("on"))return;
+    if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1)});
+  go(0);
+})();
 </script>
 </body>
 </html>
